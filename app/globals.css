@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: #0a0a0a;
+  color: #fafafa;
+  min-height: 100vh;
+}
+
+/* Factory interior background - photorealistic */
+.bg-industrial {
+  background: 
+    radial-gradient(ellipse at 50% 0%, rgba(40, 30, 20, 0.8) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 100%, rgba(60, 40, 20, 0.3) 0%, transparent 40%),
+    radial-gradient(ellipse at 80% 80%, rgba(50, 35, 20, 0.2) 0%, transparent 40%),
+    linear-gradient(180deg, #0f0d0b 0%, #1a1613 30%, #0d0b09 100%);
+}
+
+/* Noise texture overlay for realism */
+.noise-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+}
+
+/* Dust particles in light */
+@keyframes dust-float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-200px) translateX(30px);
+    opacity: 0;
+  }
+}
+
+/* Atmospheric haze */
+.atmospheric-haze {
+  background: 
+    radial-gradient(ellipse at 30% 20%, rgba(255, 200, 150, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 30%, rgba(255, 180, 120, 0.03) 0%, transparent 40%);
+}
+
+/* Warm light source glow */
+.warm-glow {
+  background: radial-gradient(ellipse at center, rgba(255, 150, 80, 0.15) 0%, transparent 70%);
+}
+
+/* Vignette effect */
+.vignette {
+  box-shadow: inset 0 0 200px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Subtle concrete texture */
+.concrete-floor {
+  background: 
+    radial-gradient(ellipse at 50% 100%, rgba(30, 25, 20, 0.9) 0%, transparent 60%),
+    linear-gradient(180deg, transparent 60%, rgba(20, 15, 10, 0.8) 100%);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg font-semibold text-sm transition-all duration-200;
+  @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-black;
+}
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-orange-500 to-orange-600 text-white;
+  @apply hover:from-orange-400 hover:to-orange-500 focus:ring-orange-500;
+  @apply shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40;
+}
+
+.btn-secondary {
+  @apply btn bg-white/10 text-white border border-white/20;
+  @apply hover:bg-white/20 hover:border-white/30 focus:ring-white/50;
+}
+
+.btn-success {
+  @apply btn bg-success text-white;
+  @apply hover:bg-green-700 focus:ring-success;
+}
+
+.btn-danger {
+  @apply btn bg-red-500/10 text-red-400 border border-red-500/30;
+  @apply hover:bg-red-500/20 hover:border-red-500/50 focus:ring-red-500;
+}
+
+.btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* Cards */
+.card {
+  @apply bg-white/5 rounded-xl border border-white/10 backdrop-blur-sm;
+  @apply hover:border-white/20 transition-all duration-300;
+}
+
+/* Form elements */
+.input {
+  @apply w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-sm;
+  @apply placeholder-white/40;
+  @apply focus:outline-none focus:border-orange-500/50 focus:ring-2 focus:ring-orange-500/20;
+  @apply transition-all duration-150;
+}
+
+.label {
+  @apply block text-xs font-medium text-white/60 mb-1;
+}
+
+/* Range slider */
+input[type="range"] {
+  @apply w-full h-1.5 bg-white/10 rounded appearance-none cursor-pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full bg-orange-500 cursor-pointer;
+  @apply hover:bg-orange-400 transition-colors;
+}
+
+/* Select */
+.select {
+  @apply input cursor-pointer;
+}
+
+/* Checkerboard pattern for canvas background */
+.checkerboard {
+  background-image: 
+    linear-gradient(45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1a1a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1a1a 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1a1a 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #0f0f0f;
+}
+
+/* Toast animation */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.toast-enter {
+  animation: slideIn 0.2s ease-out forwards;
+}
+
+.toast-exit {
+  animation: slideOut 0.2s ease-in forwards;
+}
