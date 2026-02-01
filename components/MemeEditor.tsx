@@ -8,7 +8,7 @@ import { MemeState, CANVAS_SIZE, FONT_FAMILY } from '@/lib/templates';
 interface MemeEditorProps {
   memeState: MemeState;
   onStateChange: (state: MemeState) => void;
-  stageRef: React.RefObject<Konva.Stage>;
+  stageRef: React.MutableRefObject<Konva.Stage | null>;
 }
 
 function useImage(url: string): [HTMLImageElement | null, boolean] {
@@ -48,8 +48,16 @@ function useImage(url: string): [HTMLImageElement | null, boolean] {
 
 export default function MemeEditor({ memeState, onStateChange, stageRef }: MemeEditorProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const internalStageRef = useRef<Konva.Stage>(null);
   const [scale, setScale] = useState(1);
   const [templateImage] = useImage(memeState.templateImage);
+
+  // Sync internal ref to external ref
+  useEffect(() => {
+    if (internalStageRef.current) {
+      stageRef.current = internalStageRef.current;
+    }
+  });
 
   useEffect(() => {
     const updateScale = () => {
@@ -91,7 +99,7 @@ export default function MemeEditor({ memeState, onStateChange, stageRef }: MemeE
       <div className="checkerboard rounded-lg p-3 border border-border">
         <div className="rounded overflow-hidden shadow-card">
           <Stage
-            ref={stageRef}
+            ref={internalStageRef}
             width={CANVAS_SIZE}
             height={CANVAS_SIZE}
             style={{

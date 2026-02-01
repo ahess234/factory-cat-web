@@ -40,7 +40,10 @@ export default function CreatePage() {
   }, [addToast]);
 
   const handleSave = useCallback(async () => {
-    if (!stageRef.current) return;
+    if (!stageRef.current) {
+      addToast('Editor not ready, please try again', 'error');
+      return;
+    }
 
     setIsSaving(true);
     try {
@@ -50,6 +53,7 @@ export default function CreatePage() {
       });
       addToast('Saved to gallery!', 'success');
     } catch (error) {
+      console.error('Save failed:', error);
       addToast('Save failed', 'error');
     } finally {
       setIsSaving(false);
