@@ -132,25 +132,7 @@ export default function GalleryGrid({ exampleMemes = [], showCreateButton = true
   return (
     <>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        {/* Example memes first */}
-        {exampleMemes.map((example) => (
-          <div
-            key={example.id}
-            className="card overflow-hidden cursor-pointer group hover:shadow-card-hover hover:scale-[1.02] transition-all duration-300"
-            onClick={() => handleExampleClick(example)}
-          >
-            <div className="aspect-square relative overflow-hidden bg-black">
-              <img
-                src={example.thumbnail}
-                alt={example.caption}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            </div>
-          </div>
-        ))}
-
-        {/* User's saved memes */}
+        {/* User's saved memes first (newest) */}
         {memes.map((meme) => (
           <div
             key={meme.id}
@@ -161,6 +143,24 @@ export default function GalleryGrid({ exampleMemes = [], showCreateButton = true
               <img
                 src={meme.thumbnail}
                 alt="Meme"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            </div>
+          </div>
+        ))}
+
+        {/* Example memes after user memes */}
+        {exampleMemes.map((example) => (
+          <div
+            key={example.id}
+            className="card overflow-hidden cursor-pointer group hover:shadow-card-hover hover:scale-[1.02] transition-all duration-300"
+            onClick={() => handleExampleClick(example)}
+          >
+            <div className="aspect-square relative overflow-hidden bg-black">
+              <img
+                src={example.thumbnail}
+                alt={example.caption}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
